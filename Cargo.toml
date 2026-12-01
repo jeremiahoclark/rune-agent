@@ -1,0 +1,34 @@
+[package]
+name = "rune-agent"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "A host-controlled semantic interface for Rune apps"
+repository = "https://github.com/jeremiahoclark/rune-agent"
+
+[features]
+default = ["rune-runtime"]
+rune-runtime = ["dep:rune"]
+
+[dependencies]
+blake3 = "1"
+rune = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91", default-features = false, features = ["embedded-fonts"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[example]]
+name = "counter"
+required-features = ["rune-runtime"]
+
+# Cargo uses the application's patches. These come from the same public Rune revision.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "45e2375524e64ba4b45ea3f1800056c8a6774f91" }
+
+[profile.dev]
+debug = 0
+incremental = false
